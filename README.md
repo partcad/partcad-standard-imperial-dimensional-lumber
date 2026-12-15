@@ -106,6 +106,36 @@ parts:
       length: 92.625
 ```
 
+## What it is made of
+
+Both parts take a `material`: the softwood the board or the panel is, one
+of the species //pub/std/manufacturing/material/wood catalogues. It is
+what the part is drawn in, what it weighs, and what a simulation of it
+reads. The options are the species groups lumber is graded and sold in:
+
+| Part      | `material`, in `//pub/std/manufacturing/material/wood`                     |
+|-----------|----------------------------------------------------------------------------|
+| `lumber`  | `douglas-fir-larch`, `hem-fir`, `spruce-pine-fir`, `southern-yellow-pine`, `redwood`, `western-red-cedar`, `ponderosa-pine`, `eastern-white-pine` |
+| `plywood` | `southern-yellow-pine-plywood`, `douglas-fir-plywood`                      |
+
+It has no default. A standard size is softwood of no species in
+particular until something says which; a store's product does (see
+Products, below), and so does a part cut from one:
+
+```yaml
+parts:
+  stud:
+    type: enrich
+    source: //pub/std/imperial/dimensional-lumber:lumber
+    with:
+      width: 4
+      height: 2
+      length: 92.625
+      material: //pub/std/manufacturing/material/wood:spruce-pine-fir
+```
+
+(PartCAD 0.10.23 and later; an older one shows both parts without it.)
+
 ## Products
 
 The sizes stores stock are declared once, as the standard sizes they are and
@@ -113,21 +143,24 @@ nobody's product, in the package
 [`//pub/std/imperial/dimensional-lumber/stock`](stock/partcad.yaml):
 `lumber/2x4x8`, `lumber/2x4x12`, `lumber/2x4x20`, `lumber/2x6x8`,
 `lumber/4x4x8` and `plywood/3-4x4x8`. A store publishes what it sells as an
-alias of one of them with its own `vendor` and `sku`, as
+alias of one of them with its own `vendor` and `sku`, and with the wood it
+is (`with: {material: ...}`), as
 [`//pub/svc/commerce/homedepot`](https://github.com/partcad/svc-commerce-homedepot)
 and [`//pub/svc/commerce/lowes`](https://github.com/partcad/svc-commerce-lowes)
 do.
 
 A part cut to length names the size as its stock, not a store's product, and
 is bought from whichever store its package lists under `suppliers:` sells
-that size -- which is how the
+that size. Since the stores say which wood each product is, the stock names
+the wood as well, and only a store selling that size *in that wood* has it
+-- which is how the
 [`//pub/furniture/workspace/basic`](https://github.com/partcad/partcad-furniture-basic)
 desk is bought from either store:
 
 ```yaml
 manufacturing:
   method: subtractive
-  source: //pub/std/imperial/dimensional-lumber/stock:lumber/4x4x8
+  source: "//pub/std/imperial/dimensional-lumber/stock:lumber/4x4x8;material=//pub/std/manufacturing/material/wood:douglas-fir-larch"
   cut:
     cuts:
       - along: +Y
@@ -152,6 +185,9 @@ manufacturing:
 </li>
 <li>length: 120</li>
 <li>tolerance: 1.6</li>
+<li>material: <ul>
+<li>//pub/std/manufacturing/material/wood:douglas-fir-larch</li><li>//pub/std/manufacturing/material/wood:hem-fir</li><li>//pub/std/manufacturing/material/wood:spruce-pine-fir</li><li>//pub/std/manufacturing/material/wood:southern-yellow-pine</li><li>//pub/std/manufacturing/material/wood:redwood</li><li>//pub/std/manufacturing/material/wood:western-red-cedar</li><li>//pub/std/manufacturing/material/wood:ponderosa-pine</li><li>//pub/std/manufacturing/material/wood:eastern-white-pine</li></ul>
+</li>
 </ul>
 </td>
 </tr></table>
@@ -165,6 +201,9 @@ manufacturing:
 <li>length: 48</li>
 <li>thickness: 0.5</li>
 <li>tolerance: 0.8</li>
+<li>material: <ul>
+<li>//pub/std/manufacturing/material/wood:southern-yellow-pine-plywood</li><li>//pub/std/manufacturing/material/wood:douglas-fir-plywood</li></ul>
+</li>
 </ul>
 </td>
 </tr></table>
