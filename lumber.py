@@ -13,6 +13,9 @@ import cadquery as cq
 width = 4
 height = 2
 length = 120
+# Whether each face says how it was made (see the end of this file). Declared,
+# and so on, from the PartCAD that reads it; off in any other.
+finishes = False
 
 
 def actual(nominal):
@@ -36,5 +39,15 @@ result = (
     .edges("|Y")
     .fillet(3.2)
 )
+
+# How each face was made, as //pub/std/manufacturing/material/wood names it:
+# lumber is sold surfaced on four sides, so its long faces - the four flat ones
+# and the eased edges between them - are planed, and its two ends, where it was
+# cut to length, are sawn. So is every end of a piece cut from it.
+if finishes:
+    WOOD = "//pub/std/manufacturing/material/wood:"
+    for face in result.val().Faces():
+        across = abs(face.normalAt().y) > 0.5
+        set_cmf(face, finish=WOOD + ("sawn" if across else "planed"))
 
 show_object(result)

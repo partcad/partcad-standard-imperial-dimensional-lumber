@@ -136,6 +136,13 @@ parts:
 
 (PartCAD 0.10.23 and later; an older one shows both parts without it.)
 
+Each face says how it was made, too, as a finish of the same catalogue: a
+board's four long faces and the eased edges between them are `planed`, as
+surfaced (S4S) lumber is sold, and its two ends `sawn` - which is what the
+ends of a piece cut from it are as well; a panel's two faces are `sanded`
+and its edges `sawn`. `finishes: false` leaves them unsaid. (PartCAD
+0.10.43 and later.)
+
 ## Products
 
 The sizes stores stock are declared once, as the standard sizes they are and
@@ -188,6 +195,7 @@ manufacturing:
 <li>material: <ul>
 <li>//pub/std/manufacturing/material/wood:douglas-fir-larch</li><li>//pub/std/manufacturing/material/wood:hem-fir</li><li>//pub/std/manufacturing/material/wood:spruce-pine-fir</li><li>//pub/std/manufacturing/material/wood:southern-yellow-pine</li><li>//pub/std/manufacturing/material/wood:redwood</li><li>//pub/std/manufacturing/material/wood:western-red-cedar</li><li>//pub/std/manufacturing/material/wood:ponderosa-pine</li><li>//pub/std/manufacturing/material/wood:eastern-white-pine</li></ul>
 </li>
+<li>finishes: True</li>
 </ul>
 </td>
 </tr></table>
@@ -204,6 +212,7 @@ manufacturing:
 <li>material: <ul>
 <li>//pub/std/manufacturing/material/wood:southern-yellow-pine-plywood</li><li>//pub/std/manufacturing/material/wood:douglas-fir-plywood</li></ul>
 </li>
+<li>finishes: True</li>
 </ul>
 </td>
 </tr></table>

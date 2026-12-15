@@ -8,12 +8,25 @@ name: //pub/std/imperial/dimensional-lumber
 # without the parameter, as they always were, rather than a choice of materials
 # it cannot read.
 {% set wood = partcad_version_major is defined and partcad_version_at_least("0.10.23") %}
+# And how each face of one is made - planed or sawn, sanded or sawn - as the
+# finishes of that catalogue, which its scripts say face by face: PartCAD 0.10.43
+# is the release a script can say it in ('set_cmf'), so an older one is not
+# asked to.
+{% set finished = wood and partcad_version_at_least("0.10.43") %}
 {% set WOOD = "//pub/std/manufacturing/material/wood:" %}
 {% set lumber_species = [
   "douglas-fir-larch", "hem-fir", "spruce-pine-fir", "southern-yellow-pine",
   "redwood", "western-red-cedar", "ponderosa-pine", "eastern-white-pine",
 ] %}
 {% set plywood_species = ["southern-yellow-pine-plywood", "douglas-fir-plywood"] %}
+{% macro finishes(what) %}
+      finishes:
+        type: bool
+        desc: >
+          Whether each face of the {{ what }} says how it was made, as a finish
+          of //pub/std/manufacturing/material/wood
+        default: true
+{% endmacro %}
 {% macro material(species, what) %}
       material:
         type: string
@@ -163,6 +176,13 @@ docs:
     ```
 
     (PartCAD 0.10.23 and later; an older one shows both parts without it.)
+
+    Each face says how it was made, too, as a finish of the same catalogue: a
+    board's four long faces and the eased edges between them are `planed`, as
+    surfaced (S4S) lumber is sold, and its two ends `sawn` - which is what the
+    ends of a piece cut from it are as well; a panel's two faces are `sanded`
+    and its edges `sawn`. `finishes: false` leaves them unsaid. (PartCAD
+    0.10.43 and later.)
 
     ## Products
 
@@ -330,6 +350,9 @@ parts:
 {% if wood %}
 {{ material(lumber_species, "board") }}
 {% endif %}
+{% if finished %}
+{{ finishes("board") }}
+{% endif %}
   plywood:
     type: cadquery
     desc: A plywood panel, by its nominal thickness
@@ -357,6 +380,9 @@ parts:
         default: 0.8
 {% if wood %}
 {{ material(plywood_species, "panel") }}
+{% endif %}
+{% if finished %}
+{{ finishes("panel") }}
 {% endif %}
 
 render:
