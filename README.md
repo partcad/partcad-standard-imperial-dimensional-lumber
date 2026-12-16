@@ -149,7 +149,7 @@ each species grips in each finish, along the grain and across it, so a
 face grips as it was made - a planed face at 0.17 along the grain and
 0.20 across it, a crosscut end at 0.30 every way - in a simulation whose
 engine applies friction face by face and along a direction, as Gazebo's
-does. Any other gives a piece less, and says so. (PartCAD after 0.10.98.)
+does. Any other gives a piece less, and says so. (PartCAD 0.10.100 and later.)
 
 ## Products
 
