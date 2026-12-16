@@ -8,7 +8,7 @@ name: //pub/std/imperial/dimensional-lumber
 # without the parameter, as they always were, rather than a choice of materials
 # it cannot read.
 {% set wood = partcad_version_major is defined and partcad_version_at_least("0.10.23") %}
-# And how each face of one is made - planed or sawn, sanded or sawn - as the
+# And how each face of one is made - planed or crosscut, sanded or sawn - as the
 # finishes of that catalogue, which its scripts say face by face: PartCAD 0.10.43
 # is the release a script can say it in ('set_cmf'), so an older one is not
 # asked to.
@@ -179,16 +179,18 @@ docs:
 
     Each face says how it was made, too, as a finish of the same catalogue: a
     board's four long faces and the eased edges between them are `planed`, as
-    surfaced (S4S) lumber is sold, and its two ends `sawn` - which is what the
-    ends of a piece cut from it are as well; a panel's two faces are `sanded`
-    and its edges `sawn`. `finishes: false` leaves them unsaid. (PartCAD
-    0.10.43 and later.)
+    surfaced (S4S) lumber is sold, and its two ends `crosscut` - which is what
+    the ends of a piece cut from it are as well; a panel's two faces are
+    `sanded` and its edges `sawn`. `finishes: false` leaves them unsaid.
+    (PartCAD 0.10.43 and later.)
 
-    The catalogue's finishes say how much a face grips as well, so a face
-    grips as it was made - a planed face at 0.17, a sawn end at 0.23 - in a
-    simulation whose engine applies friction face by face, as Gazebo's does.
-    Any other is given one friction for the whole piece, its species', and
-    says so. (PartCAD after 0.10.98.)
+    And each says which way the grain runs on it, as the finish's `direction`:
+    along a board, and along a panel's face veneers. The catalogue lists how
+    each species grips in each finish, along the grain and across it, so a
+    face grips as it was made - a planed face at 0.17 along the grain and
+    0.20 across it, a crosscut end at 0.30 every way - in a simulation whose
+    engine applies friction face by face and along a direction, as Gazebo's
+    does. Any other gives a piece less, and says so. (PartCAD after 0.10.98.)
 
     ## Products
 
