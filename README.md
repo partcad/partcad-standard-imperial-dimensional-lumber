@@ -143,6 +143,12 @@ ends of a piece cut from it are as well; a panel's two faces are `sanded`
 and its edges `sawn`. `finishes: false` leaves them unsaid. (PartCAD
 0.10.43 and later.)
 
+The catalogue's finishes say how much a face grips as well, so a face
+grips as it was made - a planed face at 0.17, a sawn end at 0.23 - in a
+simulation whose engine applies friction face by face, as Gazebo's does.
+Any other is given one friction for the whole piece, its species', and
+says so. (PartCAD after 0.10.98.)
+
 ## Products
 
 The sizes stores stock are declared once, as the standard sizes they are and
